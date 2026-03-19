@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valaitis & Solon, DDS | Family Dentistry in Willoughby, OH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:       #FAFAF8;
+            --bg-2:     #F3F0EA;
+            --bg-3:     #EAE6DC;
+            --navy:     #1C2B3A;
+            --navy-lt:  #2A3F54;
+            --teal:     #3D8E7A;
+            --teal-lt:  #52A890;
+            --teal-dim: #2D6B5C;
+            --muted:    #7A8C99;
+            --border:   #E2DDD6;
+            --white:    #FFFFFF;
+            --cream:    #F7F4EE;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--navy);
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1.6rem 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(250, 250, 248, 0.96);
+            backdrop-filter: blur(16px);
+            padding: 1rem 5rem;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(28,43,58,0.06);
+        }
+
+        .logo { text-decoration: none; display: flex; align-items: center; gap: 0.8rem; }
+        .logo-mark {
+            width: 36px; height: 36px;
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-mark svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-name { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--navy); letter-spacing: 0.01em; }
+        .logo-sub { font-size: 0.58rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 1px; }
+
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .nav-links a { font-size: 0.82rem; font-weight: 400; color: var(--navy); text-decoration: none; letter-spacing: 0.04em; transition: color 0.25s; opacity: 0.7; }
+        .nav-links a:hover { color: var(--teal); opacity: 1; }
+
+        .nav-cta {
+            background: var(--teal) !important;
+            color: white !important;
+            font-weight: 500 !important;
+            padding: 0.6rem 1.4rem !important;
+            border-radius: 100px !important;
+            font-size: 0.8rem !important;
+            letter-spacing: 0.03em !important;
+            opacity: 1 !important;
+            transition: background 0.3s, transform 0.2s !important;
+            white-space: nowrap;
+        }
+        .nav-cta:hover { background: var(--teal-lt) !important; transform: translateY(-1px); }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--navy); transition: all 0.3s; }
+
+        #mob-menu {
+            display: none;
+            position: fixed; inset: 0;
+            background: var(--bg);
+            z-index: 99;
+            padding: 6rem 2.5rem 2rem;
+            flex-direction: column;
+        }
+        #mob-menu a {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.2rem;
+            color: var(--navy);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            padding: 1.2rem 0;
+            display: block;
+        }
+        #mob-menu .mob-cta {
+            color: var(--teal);
+            border: none;
+            font-size: 1.1rem;
+            font-family: 'Jost', sans-serif;
+            font-weight: 500;
+            margin-top: 1.5rem;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 60%, rgba(61,142,122,0.07) 0%, transparent 50%),
+                linear-gradient(155deg, #FAFAF8 0%, #F5F1E8 60%, #EDE8DC 100%);
+        }
+
+        .hero-left {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 8rem 4rem 5rem 5rem;
+            z-index: 1;
+        }
+
+        .hero-img-panel {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-img-panel img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .hero-img-panel::before {
+            content: '';
+            position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(to right, #FAFAF8 0%, transparent 25%),
+                        linear-gradient(to top, rgba(28,43,58,0.15) 0%, transparent 40%);
+        }
+
+        .hero-content { position: relative; max-width: 640px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(61,142,122,0.08);
+            border: 1px solid rgba(61,142,122,0.18);
+            border-radius: 100px;
+            padding: 0.38rem 1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.15s forwards;
+        }
+        .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; animation: pulse 2.5s ease infinite; }
+        .badge-text { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); }
+
+        @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.75); } }
+
+        .hero-headline {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3.4rem, 6vw, 6.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            margin-bottom: 1.75rem;
+        }
+        .hl1 { display: block; opacity: 0; animation: fadeUp 0.8s ease 0.3s forwards; }
+        .hl2 { display: block; color: var(--teal); font-style: italic; opacity: 0; animation: fadeUp 0.8s ease 0.45s forwards; }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: var(--muted);
+            line-height: 1.85;
+            max-width: 460px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.6s forwards;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.75s forwards;
+        }
+
+        .btn-teal {
+            display: inline-block;
+            background: var(--teal);
+            color: white;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            padding: 0.95rem 2rem;
+            border-radius: 100px;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        .btn-teal:hover { background: var(--teal-lt); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(61,142,122,0.3); }
+
+        .btn-outline {
+            display: inline-block;
+            color: var(--navy);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            padding: 0.95rem 1.6rem;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            transition: border-color 0.3s, color 0.3s, background 0.3s;
+        }
+        .btn-outline:hover { border-color: var(--teal); color: var(--teal); background: rgba(61,142,122,0.04); }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 3rem;
+            left: 5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.4s forwards;
+        }
+        .scroll-line { width: 36px; height: 1px; background: var(--teal); opacity: 0.4; }
+        .scroll-text { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+
+        /* ── STATS BAR ── */
+        .stats {
+            background: var(--navy);
+            padding: 3.5rem 5rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1rem 2rem;
+            position: relative;
+        }
+        .stat-item + .stat-item::before {
+            content: '';
+            position: absolute; left: 0; top: 15%; bottom: 15%;
+            width: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+        .stat-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            color: white;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+        .stat-num em { color: var(--teal-lt); font-style: normal; }
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.38);
+            margin-top: 0.55rem;
+        }
+
+        /* ── DOCTORS ── */
+        .doctors {
+            padding: 8rem 5rem;
+            background: var(--bg);
+        }
+
+        .sec-label {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .sec-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--teal); }
+
+        .sec-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            margin-bottom: 4rem;
+        }
+        .sec-title em { font-style: italic; color: var(--teal); }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .doctor-card {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 56px rgba(28,43,58,0.1);
+        }
+        .doctor-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-lt));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        .doctor-card:hover::before { transform: scaleX(1); }
+
+        .doc-avatar {
+            width: 68px; height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dim) 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.6rem;
+            color: white;
+            margin-bottom: 1.75rem;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 16px rgba(61,142,122,0.25);
+        }
+
+        .doc-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.65rem;
+            color: var(--navy);
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.3rem;
+        }
+        .doc-credentials {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1.4rem;
+        }
+        .doc-bio {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--muted);
+            line-height: 1.85;
+            margin-bottom: 1.75rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.4rem;
+        }
+        .doc-rating { display: flex; align-items: center; gap: 0.6rem; }
+        .doc-stars { color: var(--teal); font-size: 0.82rem; letter-spacing: 2px; }
+        .doc-rating-text { font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+
+        .doc-deco {
+            position: absolute;
+            bottom: -30px; right: -30px;
+            width: 130px; height: 130px;
+            border-radius: 50%;
+            border: 1px solid rgba(61,142,122,0.08);
+            pointer-events: none;
+        }
+        .doc-deco::after {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 50%;
+            border: 1px solid rgba(61,142,122,0.06);
+        }
+
+        /* ── SERVICES ── */
+        .services {
+            padding: 8rem 5rem;
+            background: var(--bg-2);
+        }
+
+        .services-grid-wrap { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 0.5rem; }
+
+        .services-row-1 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+        .services-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            max-width: calc(66.66% + 0.42rem);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .svc-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2.25rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            cursor: default;
+        }
+        .svc-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 36px rgba(28,43,58,0.08);
+            border-color: rgba(61,142,122,0.25);
+        }
+
+        .svc-icon-wrap {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            background: rgba(61,142,122,0.08);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: background 0.3s;
+        }
+        .svc-card:hover .svc-icon-wrap { background: rgba(61,142,122,0.14); }
+        .svc-icon-wrap svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+        .svc-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            color: var(--navy);
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.01em;
+        }
+        .svc-desc { font-size: 0.85rem; font-weight: 300; color: var(--muted); line-height: 1.8; }
+
+        /* ── REVIEWS ── */
+        .reviews {
+            padding: 8rem 5rem;
+            background: var(--bg);
+        }
+
+        .reviews-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 4rem;
+            gap: 2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2.25rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(28,43,58,0.07); }
+
+        .review-card.featured {
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+        .review-card.featured .review-text { color: rgba(255,255,255,0.78); }
+        .review-card.featured .review-name { color: white; }
+        .review-card.featured .review-meta { color: rgba(255,255,255,0.38); }
+        .review-card.featured .review-doctor { color: var(--teal-lt); background: rgba(82,168,144,0.15); }
+        .review-card.featured .review-stars { color: var(--teal-lt); }
+        .review-card.featured .review-footer-bar { border-color: rgba(255,255,255,0.08); }
+        .review-card.featured .review-quote { color: var(--teal-lt); opacity: 0.35; }
+
+        .review-quote {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--teal);
+            opacity: 0.22;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .review-stars { color: var(--teal); font-size: 0.78rem; letter-spacing: 2px; margin-bottom: 1rem; }
+
+        .review-text {
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.85;
+            color: var(--navy);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-footer-bar {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .review-name { font-size: 0.85rem; font-weight: 500; color: var(--navy); font-family: 'DM Serif Display', serif; }
+        .review-meta { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+        .review-doctor {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--teal-dim);
+            background: rgba(61,142,122,0.08);
+            padding: 0.22rem 0.6rem;
+            border-radius: 100px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .reviews-note { text-align: center; margin-top: 2.5rem; font-size: 0.78rem; color: var(--muted); }
+
+        /* ── CTA ── */
+        .cta-section {
+            padding: 8rem 5rem;
+            background: var(--bg-2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, rgba(61,142,122,0.07) 0%, transparent 65%);
+        }
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            border: 1px solid rgba(61,142,122,0.07);
+            pointer-events: none;
+        }
+
+        .cta-label { position: relative; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.5rem; }
+        .cta-title { position: relative; font-family: 'DM Serif Display', serif; font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 1.25rem; }
+        .cta-title em { font-style: italic; color: var(--teal); }
+        .cta-sub { position: relative; font-size: 1rem; font-weight: 300; color: var(--muted); max-width: 420px; margin: 0 auto 2rem; line-height: 1.85; }
+
+        .cta-phone {
+            position: relative;
+            display: block;
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: var(--navy);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            transition: color 0.3s;
+        }
+        .cta-phone:hover { color: var(--teal); }
+
+        .cta-btns { position: relative; display: flex; justify-content: center; gap: 1rem; }
+        .cta-address { position: relative; font-size: 0.78rem; color: var(--muted); margin-top: 2.5rem; line-height: 1.8; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            padding: 3.5rem 5rem;
+        }
+        .footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+        .footer-brand-col { max-width: 300px; }
+        .footer-brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+        .footer-logo-mark {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: var(--teal);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .footer-logo-mark svg { width: 14px; height: 14px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .footer-name { font-family: 'DM Serif Display', serif; font-size: 1rem; color: white; }
+        .footer-sub { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-top: 1px; }
+        .footer-address { font-size: 0.78rem; color: rgba(255,255,255,0.35); line-height: 1.75; }
+        .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; align-items: center; }
+        .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--teal-lt); }
+        .footer-copy { font-size: 0.68rem; color: rgba(255,255,255,0.2); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.07); text-align: center; }
+
+        /* ── DOCTOR PHOTO ── */
+        .doc-photo-wrap {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            border-radius: 3px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .doc-photo-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            filter: grayscale(12%) brightness(0.96);
+            transition: filter 0.4s, transform 0.5s;
+        }
+        .doctor-card:hover .doc-photo-wrap img {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.03);
+        }
+        .doc-photo-note {
+            position: absolute;
+            bottom: 0.5rem; right: 0.6rem;
+            font-size: 0.58rem;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+        }
+
+        /* ── GALLERY STRIP ── */
+        .gallery-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            height: 320px;
+            overflow: hidden;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.82) saturate(1.1);
+            transition: filter 0.5s ease, transform 0.6s ease;
+        }
+        .gallery-item:hover img {
+            filter: brightness(1) saturate(1.15);
+            transform: scale(1.04);
+        }
+        .gallery-item-label {
+            position: absolute;
+            bottom: 1.25rem; left: 1.25rem;
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.1rem;
+            color: white;
+            letter-spacing: 0.01em;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+            pointer-events: none;
+        }
+        .gallery-item-label span {
+            display: block;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 0.3rem;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+
+        .reveal { opacity:0; transform:translateY(30px); transition: opacity 0.75s ease, transform 0.75s ease; }
+        .reveal.on { opacity:1; transform:translateY(0); }
+        .d1 { transition-delay: 0.1s; }
+        .d2 { transition-delay: 0.2s; }
+        .d3 { transition-delay: 0.3s; }
+        .d4 { transition-delay: 0.4s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1100px) {
+            nav { padding: 1.4rem 2.5rem; }
+            nav.scrolled { padding: 0.9rem 2.5rem; }
+            .hero { padding: 8rem 2.5rem 5rem; }
+            .doctors-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr 1fr; }
+            .services-row-2 { max-width: 100%; }
+            .stats { padding: 3rem 2.5rem; }
+            .doctors { padding: 6rem 2.5rem; }
+            .services { padding: 6rem 2.5rem; }
+            .reviews { padding: 6rem 2.5rem; }
+            .cta-section { padding: 6rem 2.5rem; }
+            footer { padding: 3rem 2.5rem; }
+            .hero-scroll-hint { left: 2.5rem; }
+        }
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-img-panel { display: none; }
+            .hero-left { padding: 8rem 2.5rem 5rem; }
+            .gallery-strip { height: 240px; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 1.2rem 1.5rem; }
+            nav.scrolled { padding: 0.9rem 1.5rem; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .hero-left { padding: 7rem 1.5rem 4rem; }
+            .hero-headline { font-size: clamp(2.5rem, 10vw, 3.4rem); }
+            .hero-scroll-hint { left: 1.5rem; }
+            .gallery-strip { grid-template-columns: 1fr; height: auto; }
+            .gallery-item { height: 200px; }
+            .stats { padding: 0; grid-template-columns: 1fr; }
+            .stat-item { padding: 1.5rem 2rem; border-top: 1px solid rgba(255,255,255,0.07); }
+            .stat-item + .stat-item::before { display: none; }
+            .doctors { padding: 5rem 1.5rem; }
+            .doctor-card { padding: 2.25rem; }
+            .services { padding: 5rem 1.5rem; }
+            .services-row-1 { grid-template-columns: 1fr 1fr; }
+            .services-row-2 { max-width: 100%; grid-template-columns: 1fr 1fr; }
+            .reviews { padding: 5rem 1.5rem; }
+            .reviews-header { flex-direction: column; align-items: flex-start; }
+            .reviews-header p { text-align: left !important; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .cta-section { padding: 5rem 1.5rem; }
+            .cta-btns { flex-direction: column; align-items: center; }
+            footer { padding: 2.5rem 1.5rem; }
+            .footer-inner { flex-direction: column; gap: 2rem; }
+            .footer-links { gap: 1.25rem; }
+        }
+        @media (max-width: 480px) {
+            .services-row-1 { grid-template-columns: 1fr; }
+            .services-row-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="#" class="logo">
+        <div class="logo-mark">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 7.5c0 1.8.7 3.4 1.8 4.5l1.2 4c.3.9 1.1 1.5 2 1.5h2c.9 0 1.7-.6 2-1.5l1.2-4C17.3 10.9 18 9.3 18 7.5 18 4.5 15.5 2 12 2z"/></svg>
+        </div>
+        <div class="logo-text">
+            <span class="logo-name">Valaitis &amp; Solon</span>
+            <span class="logo-sub">Family Dentistry · Willoughby, OH</span>
+        </div>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#doctors">Our Doctors</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact" class="nav-cta">Call (440) 946-2726</a></li>
+    </ul>
+    <div class="hamburger" id="ham" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<div id="mob-menu">
+    <a href="#doctors" onclick="toggleMenu()">Our Doctors</a>
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+    <a href="#contact" class="mob-cta" onclick="toggleMenu()">Call (440) 946-2726</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-left">
+        <div class="hero-badge">
+            <div class="badge-dot"></div>
+            <span class="badge-text">Now Accepting New Patients — Willoughby, OH</span>
+        </div>
+
+        <h1 class="hero-headline">
+            <span class="hl1">Your smile,</span>
+            <span class="hl2">in trusted hands.</span>
+        </h1>
+
+        <p class="hero-desc">Compassionate, unhurried dental care from two experienced providers who've served the Willoughby community for decades. Because a healthy smile starts with a dentist you can trust.</p>
+
+        <div class="hero-btns">
+            <a href="tel:4409462726" class="btn-teal">Call (440) 946-2726</a>
+            <a href="#doctors" class="btn-outline">Meet Our Doctors</a>
+        </div>
+
+        <div class="hero-scroll-hint" style="position:relative; bottom:auto; left:auto; margin-top:3rem;">
+            <div class="scroll-line"></div>
+            <span class="scroll-text">Explore</span>
+        </div>
+    </div>
+
+    <div class="hero-img-panel">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1400&q=85" alt="Modern dental treatment room">
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stat-item reveal">
+        <div class="stat-num">100<em>+</em></div>
+        <div class="stat-label">Satisfied Patients</div>
+    </div>
+    <div class="stat-item reveal d1">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Experienced Dentists</div>
+    </div>
+    <div class="stat-item reveal d2">
+        <div class="stat-num">20<em>+</em></div>
+        <div class="stat-label">Years Serving Willoughby</div>
+    </div>
+</div>
+
+<!-- DOCTORS -->
+<section class="doctors" id="doctors">
+    <div class="reveal">
+        <div class="sec-label">Our Providers</div>
+        <h2 class="sec-title">Two dentists.<br>One <em>exceptional</em> practice.</h2>
+    </div>
+
+    <div class="doctors-grid">
+        <div class="doctor-card reveal d1">
+            <div class="doc-photo-wrap">
+                <img src="dr-valaitis.png" alt="Dr. Anthony Valaitis, DDS" style="object-fit:contain; background:#F7F4EE;">
+                <span class="doc-photo-note">Photo placeholder</span>
+            </div>
+            <div class="doc-avatar">AV</div>
+            <div class="doc-name">Dr. Anthony Valaitis</div>
+            <div class="doc-credentials">DDS &nbsp;·&nbsp; General Dentistry</div>
+            <p class="doc-bio">Dr. Valaitis has built a reputation over decades of practice for his gentle chairside manner, meticulous technique, and genuine care for every patient. Known for his ability to ease dental anxiety, he takes the time to ensure every visit is comfortable, thorough, and unhurried — a standard that keeps patients coming back for 20 years and counting.</p>
+            <div class="doc-rating">
+                <span class="doc-stars">★★★★★</span>
+                <span class="doc-rating-text">4.4 avg · Vitals &amp; Birdeye Verified</span>
+            </div>
+            <div class="doc-deco"></div>
+        </div>
+
+        <div class="doctor-card reveal d2">
+            <div class="doc-photo-wrap">
+                <img src="dr-solon.png" alt="Dr. James Solon, DDS" style="object-fit:contain; background:#F7F4EE;">
+                <span class="doc-photo-note">Photo placeholder</span>
+            </div>
+            <div class="doc-avatar">JS</div>
+            <div class="doc-name">Dr. James Solon</div>
+            <div class="doc-credentials">DDS &nbsp;·&nbsp; General Dentistry</div>
+            <p class="doc-bio">Dr. Solon's patients trust him with their families — and their children. Families who once brought in their kids as young patients now return as adults. His technique-first approach means minimal discomfort and maximum results, earning him a near-perfect rating across all platforms and a loyal patient base built over a career of exceptional care.</p>
+            <div class="doc-rating">
+                <span class="doc-stars">★★★★★</span>
+                <span class="doc-rating-text">5.0 avg · Birdeye &amp; Healthgrades Verified</span>
+            </div>
+            <div class="doc-deco"></div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div class="reveal">
+        <div class="sec-label">What We Offer</div>
+        <h2 class="sec-title">Comprehensive care<br>for <em>every</em> smile.</h2>
+    </div>
+
+    <div class="services-grid-wrap">
+        <div class="services-row-1">
+            <div class="svc-card reveal">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/><circle cx="7" cy="6" r="1" fill="currentColor" stroke="none" style="fill:var(--teal)"/><circle cx="7" cy="12" r="1" fill="currentColor" stroke="none" style="fill:var(--teal)"/><circle cx="7" cy="18" r="1" fill="currentColor" stroke="none" style="fill:var(--teal)"/></svg>
+                </div>
+                <div class="svc-name">General Dentistry</div>
+                <p class="svc-desc">Routine cleanings, comprehensive exams, and digital X-rays to keep your oral health on track — preventative care that saves you from bigger problems down the road.</p>
+            </div>
+            <div class="svc-card reveal d1">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 7.5c0 1.8.7 3.4 1.8 4.5L9 16c.4 1.5 1.5 2 3 2s2.6-.5 3-2l1.2-4C17.3 10.9 18 9.3 18 7.5 18 4.5 15.5 2 12 2z"/><path d="M9 7.5c0 1.7 1.3 3 3 3"/></svg>
+                </div>
+                <div class="svc-name">Cavity Treatment</div>
+                <p class="svc-desc">Gentle cavity detection and tooth-colored composite fillings that restore your tooth and blend naturally — no unsightly metal, no unnecessary discomfort.</p>
+            </div>
+            <div class="svc-card reveal d2">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+                </div>
+                <div class="svc-name">Crowns &amp; Restorations</div>
+                <p class="svc-desc">Durable, natural-looking crowns, bridges, and restorations crafted to protect and rebuild damaged or weakened teeth with long-lasting results.</p>
+            </div>
+        </div>
+        <div class="services-row-2">
+            <div class="svc-card reveal">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                </div>
+                <div class="svc-name">Cosmetic Dentistry</div>
+                <p class="svc-desc">Professional whitening, dental bonding, and cosmetic treatments to give you the confident, radiant smile you've always wanted — subtle or dramatic, your choice.</p>
+            </div>
+            <div class="svc-card reveal d1">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div class="svc-name">Emergency Dental Care</div>
+                <p class="svc-desc">Prompt, compassionate care when unexpected dental pain or injury strikes. Because you shouldn't have to wait in pain — call us and we'll take care of you.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PHOTO GALLERY STRIP -->
+<div class="gallery-strip">
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=900&q=80" alt="Dental examination">
+        <div class="gallery-item-label">
+            <span>Our Care</span>
+            Gentle &amp; Precise
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80" alt="Modern dental office">
+        <div class="gallery-item-label">
+            <span>Our Office</span>
+            Modern &amp; Comfortable
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=900&q=80" alt="Cosmetic dentistry">
+        <div class="gallery-item-label">
+            <span>Your Results</span>
+            Beautiful Smiles
+        </div>
+    </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+    <div class="reviews-header">
+        <div class="reveal">
+            <div class="sec-label">Patient Reviews</div>
+            <h2 class="sec-title">Patients who've been<br>coming back for <em>decades.</em></h2>
+        </div>
+        <p class="reveal d1" style="font-size:0.88rem; color:var(--muted); max-width:220px; text-align:right; line-height:1.85;">Verified across Birdeye, Healthgrades &amp; Vitals — real Willoughby patients.</p>
+    </div>
+
+    <div class="reviews-grid">
+        <div class="review-card featured reveal">
+            <span class="review-quote">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">His patient care and chairside manner are second to none. He is gentle and never rushed, and he is always conscious of my time and schedule.</p>
+            <div class="review-footer-bar">
+                <div>
+                    <div class="review-name">Long-Time Patient</div>
+                    <div class="review-meta">20 years · Willoughby, OH</div>
+                </div>
+                <div class="review-doctor">Dr. Valaitis</div>
+            </div>
+        </div>
+
+        <div class="review-card reveal d1">
+            <span class="review-quote">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">My children grew up with him and had no fear of going to the dentist. He doesn't use laughing gas — just uses skill. He has an AMAZING gift.</p>
+            <div class="review-footer-bar">
+                <div>
+                    <div class="review-name">Family Patient</div>
+                    <div class="review-meta">Long-time patient · Willoughby, OH</div>
+                </div>
+                <div class="review-doctor">Dr. Solon</div>
+            </div>
+        </div>
+
+        <div class="review-card reveal d2">
+            <span class="review-quote">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Every question I had was answered thoroughly. The staff went above and beyond. I left feeling completely satisfied.</p>
+            <div class="review-footer-bar">
+                <div>
+                    <div class="review-name">Verified Patient</div>
+                    <div class="review-meta">Birdeye · Willoughby, OH</div>
+                </div>
+                <div class="review-doctor">Dr. Solon</div>
+            </div>
+        </div>
+
+        <div class="review-card reveal">
+            <span class="review-quote">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">The most caring and compassionate dentist around the area. There is no need to fear going to this dentist.</p>
+            <div class="review-footer-bar">
+                <div>
+                    <div class="review-name">Patient</div>
+                    <div class="review-meta">Willoughby, OH</div>
+                </div>
+                <div class="review-doctor">Dr. Valaitis</div>
+            </div>
+        </div>
+
+        <div class="review-card reveal d1">
+            <span class="review-quote">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Their full attention is always on me. He never takes personal calls during an appointment and spent extra time to make sure he didn't miss anything.</p>
+            <div class="review-footer-bar">
+                <div>
+                    <div class="review-name">Verified Patient</div>
+                    <div class="review-meta">Healthgrades · Willoughby, OH</div>
+                </div>
+                <div class="review-doctor">Dr. Solon</div>
+            </div>
+        </div>
+
+        <div class="review-card reveal d2">
+            <span class="review-quote">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Very professional, very personable. He made me feel at ease and answered all of my questions. I would not hesitate to schedule future dental care with him.</p>
+            <div class="review-footer-bar">
+                <div>
+                    <div class="review-name">New Patient</div>
+                    <div class="review-meta">Second opinion visit · Willoughby, OH</div>
+                </div>
+                <div class="review-doctor">Dr. Valaitis</div>
+            </div>
+        </div>
+    </div>
+
+    <p class="reviews-note reveal">50+ combined verified reviews · Average 4.8 stars across all platforms</p>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+    <div class="cta-label reveal">Schedule Your Visit</div>
+    <h2 class="cta-title reveal d1">Ready for a dentist<br>you can <em>actually</em> trust?</h2>
+    <p class="cta-sub reveal d2">New patients welcome. No pressure — just compassionate, expert care from two dentists who genuinely love what they do.</p>
+    <a href="tel:4409462726" class="cta-phone reveal d3">(440) 946-2726</a>
+    <div class="cta-btns reveal d4">
+        <a href="tel:4409462726" class="btn-teal">Call to Schedule</a>
+        <a href="#doctors" class="btn-outline">Meet the Doctors</a>
+    </div>
+    <p class="cta-address reveal">4212 State Route 306, Suite 308 &nbsp;·&nbsp; Willoughby, OH 44094</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand-col">
+            <div class="footer-brand">
+                <div class="footer-logo-mark">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 7.5c0 1.8.7 3.4 1.8 4.5L9 16c.4 1.5 1.5 2 3 2s2.6-.5 3-2l1.2-4C17.3 10.9 18 9.3 18 7.5 18 4.5 15.5 2 12 2z"/></svg>
+                </div>
+                <div>
+                    <div class="footer-name">Valaitis &amp; Solon, DDS</div>
+                    <div class="footer-sub">Family Dentistry · Willoughby, OH</div>
+                </div>
+            </div>
+            <p class="footer-address">4212 State Route 306, Suite 308<br>Willoughby, OH 44094<br>(440) 946-2726</p>
+        </div>
+        <div class="footer-links">
+            <a href="#doctors">Our Doctors</a>
+            <a href="#services">Services</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Schedule</a>
+        </div>
+    </div>
+    <p class="footer-copy">© 2025 Valaitis &amp; Solon, DDS &nbsp;·&nbsp; Willoughby, OH &nbsp;·&nbsp; All rights reserved</p>
+</footer>
+
+<script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50));
+
+    function toggleMenu() {
+        const m = document.getElementById('mob-menu');
+        m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+</script>
+</body>
+</html>
